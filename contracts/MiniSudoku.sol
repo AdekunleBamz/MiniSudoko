@@ -180,4 +180,25 @@ contract MiniSudoku is Ownable, ReentrancyGuard {
             wins[i] = round.playerWins[round.players[i]];
         }
     }
+
+    /**
+     * @notice Get contract version
+     */
+    function getVersion() external pure returns (string memory) {
+        return "1.0.0";
+    }
+
+    /**
+     * @notice Get entry fee
+     */
+    function getEntryFee() external pure returns (uint256) {
+        return ENTRY_FEE;
+    }
+
+    /**
+     * @notice Get contract owner
+     */
+    function getOwnerAddress() external view returns (address) {
+        return owner();
+    }
 }
